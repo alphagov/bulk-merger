@@ -80,7 +80,7 @@ class BulkMerger
   def self.govuk_repos
     @govuk_repos ||= client.search_repos("org:alphagov topic:govuk")
       .items
-      .reject!(&:archived)
+      .reject(&:archived)
       .map { |repo| repo.full_name }
   end
 
