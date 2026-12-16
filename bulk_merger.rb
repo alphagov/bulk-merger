@@ -80,13 +80,15 @@ class BulkMerger
   def self.govuk_repos
     @govuk_repos ||= client.search_repos("org:alphagov topic:govuk")
       .items
-      .reject!(&:archived)
+      .reject(&:archived)
       .map { |repo| repo.full_name }
   end
 
   def self.find_govuk_pull_requests(query)
     search_pull_requests(query).select do |pr|
-      govuk_repos.any? { |repo| pr.repository_url.include?(repo) }
+      govuk_repos.any? do |repo|
+        pr.repository_url.delete_prefix("https://api.github.com/repos/") == repo
+      end
     end
   end
 
